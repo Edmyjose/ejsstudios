@@ -60,7 +60,7 @@
     </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="tiktok-developers-site-verification" content="Pa7CnIn8Ix5IsYQZFwdU3ug734EpmXis">
 
     <!-- SEO Meta Tags -->
@@ -363,6 +363,99 @@
             color: #ffffff;
             font-size: 1.5rem;
             cursor: pointer;
+        }
+
+        /* Language Switcher Dropdown (HubSocial Multi-Language Standard) */
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .lang-selector-wrapper {
+            position: relative;
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: #ffffff;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover,
+        .lang-selector-wrapper.open .lang-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary-glow);
+        }
+
+        .lang-btn .arrow {
+            font-size: 0.7rem;
+            transition: transform 0.2s ease;
+        }
+
+        .lang-selector-wrapper.open .lang-btn .arrow {
+            transform: rotate(180deg);
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 155px;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(59, 130, 246, 0.18);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            z-index: 1200;
+        }
+
+        .lang-dropdown.open {
+            display: flex;
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 500;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-option:hover,
+        .lang-option.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: #ffffff;
+        }
+
+        .lang-option.active {
+            font-weight: 700;
+            color: var(--primary-glow);
         }
 
         /* Hero Section */
@@ -874,54 +967,75 @@
                 <span class="brand-name">EJS <span>Studios</span></span>
             </a>
             <ul class="navbar-nav">
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#portafolio">Portafolio</a></li>
-                <li><a href="#cotizador">Cotizador</a></li>
-                <li><a href="#faq">Preguntas Frecuentes</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#contacto" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">Contacto</a></li>
+                <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
+                <li><a href="#portafolio" data-i18n="nav.portfolio">Portafolio</a></li>
+                <li><a href="#cotizador" data-i18n="nav.estimator">Cotizador</a></li>
+                <li><a href="#faq" data-i18n="nav.faq">Preguntas Frecuentes</a></li>
+                <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
+                <li><a href="#contacto" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;" data-i18n="nav.contact">Contacto</a></li>
             </ul>
-            <button class="navbar-toggle" id="menuToggle" aria-label="Abrir menú">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="navbar-actions">
+                <!-- Language Switcher Dropdown -->
+                <div class="lang-selector-wrapper">
+                    <button class="lang-btn" id="langBtn" type="button" aria-label="Select language" aria-haspopup="menu" aria-expanded="false" aria-controls="langDropdown">
+                        <span id="currentLangFlag">🇪🇸</span>
+                        <span id="currentLangLabel">ES</span>
+                        <i class="fas fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown" role="menu" aria-label="Language options">
+                        <button class="lang-option active" type="button" data-lang="es" role="menuitem">
+                            <span>🇪🇸</span> Español
+                        </button>
+                        <button class="lang-option" type="button" data-lang="en" role="menuitem">
+                            <span>🇺🇸</span> English
+                        </button>
+                        <button class="lang-option" type="button" data-lang="pt" role="menuitem">
+                            <span>🇧🇷</span> Português
+                        </button>
+                    </div>
+                </div>
+                <button class="navbar-toggle" id="menuToggle" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="container hero-content">
-            <div class="hero-badge">
+            <div class="hero-badge" data-i18n-html="hero.badge">
                 <i class="fas fa-bolt"></i> Desarrollo Tecnológico & Videojuegos AAA
             </div>
-            <h1>Innovación Digital que <span class="gradient-text">Transforma Negocios</span></h1>
-            <p class="hero-subtitle">
+            <h1 data-i18n-html="hero.title">Innovación Digital que <span class="gradient-text">Transforma Negocios</span></h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
                 Creamos aplicaciones móviles Android nativas, sitios web modernos de alta velocidad, 
                 videojuegos en Unity 3D y soluciones de infraestructura IT a la medida.
             </p>
             <div class="hero-buttons">
-                <a href="#servicios" class="btn btn-primary">
+                <a href="#servicios" class="btn btn-primary" data-i18n-html="hero.btnServices">
                     Explorar Servicios <i class="fas fa-arrow-right"></i>
                 </a>
-                <a href="https://wa.me/584242920043" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <a href="https://wa.me/584242920043" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-i18n-html="hero.btnWhatsapp">
                     <i class="fab fa-whatsapp"></i> WhatsApp Directo
                 </a>
-                <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n-html="hero.btnPlay">
                     <i class="fab fa-google-play"></i> Apps en Google Play
                 </a>
             </div>
 
             <div class="hero-stats">
                 <div class="stat-item">
-                    <div class="stat-number">+20 Años</div>
-                    <div class="stat-label">Experiencia Combinada</div>
+                    <div class="stat-number" data-i18n="hero.stat1Num">+20 Años</div>
+                    <div class="stat-label" data-i18n="hero.stat1Label">Experiencia Combinada</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Código Seguro & Optimizado</div>
+                    <div class="stat-number" data-i18n="hero.stat2Num">100%</div>
+                    <div class="stat-label" data-i18n="hero.stat2Label">Código Seguro & Optimizado</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">Multiplataforma</div>
-                    <div class="stat-label">Android | Web | Unity 3D</div>
+                    <div class="stat-number" data-i18n="hero.stat3Num">Multiplataforma</div>
+                    <div class="stat-label" data-i18n="hero.stat3Label">Android | Web | Unity 3D</div>
                 </div>
             </div>
         </div>
@@ -930,8 +1044,8 @@
     <!-- Services Section -->
     <section id="servicios" class="services">
         <div class="container">
-            <h2 class="section-title">Nuestros <span class="gradient-text">Servicios</span></h2>
-            <p class="section-subtitle">Soluciones integrales diseñadas con las mejores prácticas y tecnologías del mercado.</p>
+            <h2 class="section-title" data-i18n-html="services.title">Nuestros <span class="gradient-text">Servicios</span></h2>
+            <p class="section-subtitle" data-i18n="services.subtitle">Soluciones integrales diseñadas con las mejores prácticas y tecnologías del mercado.</p>
             
             <div class="services-grid">
                 <!-- Service 1: IT -->
@@ -939,15 +1053,15 @@
                     <div class="service-img-wrapper">
                         <img src="images/dev.jpeg" alt="Servicios de Soluciones IT e Infraestructura Software">
                     </div>
-                    <h3>Soluciones IT</h3>
-                    <p>Optimizamos tu infraestructura tecnológica con soluciones personalizadas. Desde consultoría de sistemas hasta arquitectura de código escalable y segura.</p>
+                    <h3 data-i18n="services.s1Title">Soluciones IT</h3>
+                    <p data-i18n="services.s1Desc">Optimizamos tu infraestructura tecnológica con soluciones personalizadas. Desde consultoría de sistemas hasta arquitectura de código escalable y segura.</p>
                     <div class="tech-tags">
-                        <span class="tech-tag">Consultoría</span>
-                        <span class="tech-tag">Cloud</span>
-                        <span class="tech-tag">Infraestructura</span>
-                        <span class="tech-tag">Seguridad</span>
+                        <span class="tech-tag" data-i18n="services.s1Tag1">Consultoría</span>
+                        <span class="tech-tag" data-i18n="services.s1Tag2">Cloud</span>
+                        <span class="tech-tag" data-i18n="services.s1Tag3">Infraestructura</span>
+                        <span class="tech-tag" data-i18n="services.s1Tag4">Seguridad</span>
                     </div>
-                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Cotizar Servicio</a>
+                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;" data-i18n="services.s1Btn">Cotizar Servicio</a>
                 </article>
 
                 <!-- Service 2: Android -->
@@ -955,15 +1069,15 @@
                     <div class="service-img-wrapper">
                         <img src="images/apps.jpeg" alt="Desarrollo de Apps Móviles Nativas para Android">
                     </div>
-                    <h3>Apps Android</h3>
-                    <p>Desarrollamos aplicaciones nativas para Android optimizadas para Google Play. Diseño UI/UX fluido, integración con APIs y rendimiento superior.</p>
+                    <h3 data-i18n="services.s2Title">Apps Android</h3>
+                    <p data-i18n="services.s2Desc">Desarrollamos aplicaciones nativas para Android optimizadas para Google Play. Diseño UI/UX fluido, integración con APIs y rendimiento superior.</p>
                     <div class="tech-tags">
-                        <span class="tech-tag">Android Native</span>
-                        <span class="tech-tag">Kotlin</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Google Play</span>
+                        <span class="tech-tag" data-i18n="services.s2Tag1">Android Native</span>
+                        <span class="tech-tag" data-i18n="services.s2Tag2">Kotlin</span>
+                        <span class="tech-tag" data-i18n="services.s2Tag3">Firebase</span>
+                        <span class="tech-tag" data-i18n="services.s2Tag4">Google Play</span>
                     </div>
-                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Cotizar App</a>
+                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;" data-i18n="services.s2Btn">Cotizar App</a>
                 </article>
 
                 <!-- Service 3: Unity -->
@@ -971,15 +1085,15 @@
                     <div class="service-img-wrapper">
                         <img src="images/unity.webp" alt="Desarrollo de Videojuegos 2D y 3D con Unity Engine">
                     </div>
-                    <h3>Videojuegos Unity</h3>
-                    <p>Creación de videojuegos 2D y 3D interactivos con Unity Engine para PC y dispositivos móviles. Desde la idea conceptual hasta el lanzamiento comercial.</p>
+                    <h3 data-i18n="services.s3Title">Videojuegos Unity</h3>
+                    <p data-i18n="services.s3Desc">Creación de videojuegos 2D y 3D interactivos con Unity Engine para PC y dispositivos móviles. Desde la idea conceptual hasta el lanzamiento comercial.</p>
                     <div class="tech-tags">
-                        <span class="tech-tag">Unity 3D/2D</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Game Physics</span>
-                        <span class="tech-tag">Multiplataforma</span>
+                        <span class="tech-tag" data-i18n="services.s3Tag1">Unity 3D/2D</span>
+                        <span class="tech-tag" data-i18n="services.s3Tag2">C#</span>
+                        <span class="tech-tag" data-i18n="services.s3Tag3">Game Physics</span>
+                        <span class="tech-tag" data-i18n="services.s3Tag4">Multiplataforma</span>
                     </div>
-                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Cotizar Videojuego</a>
+                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;" data-i18n="services.s3Btn">Cotizar Videojuego</a>
                 </article>
 
                 <!-- Service 4: Cursos -->
@@ -987,14 +1101,14 @@
                     <div class="service-img-wrapper">
                         <img src="images/cursos.png" alt="Cursos de Programación y Desarrollo de Videojuegos con Unity">
                     </div>
-                    <h3>Cursos Unity</h3>
-                    <p>Capacitación y mentorías personalizadas en desarrollo de videojuegos con Unity. Aprende programación C#, mecánicas de juego y publicación paso a paso.</p>
+                    <h3 data-i18n="services.s4Title">Cursos Unity</h3>
+                    <p data-i18n="services.s4Desc">Capacitación y mentorías personalizadas en desarrollo de videojuegos con Unity. Aprende programación C#, mecánicas de juego y publicación paso a paso.</p>
                     <div class="tech-tags">
-                        <span class="tech-tag">Mentoría C#</span>
-                        <span class="tech-tag">Game Design</span>
-                        <span class="tech-tag">Proyectos Reales</span>
+                        <span class="tech-tag" data-i18n="services.s4Tag1">Mentoría C#</span>
+                        <span class="tech-tag" data-i18n="services.s4Tag2">Game Design</span>
+                        <span class="tech-tag" data-i18n="services.s4Tag3">Proyectos Reales</span>
                     </div>
-                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Inscribirme</a>
+                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;" data-i18n="services.s4Btn">Inscribirme</a>
                 </article>
 
                 <!-- Service 5: Web -->
@@ -1002,15 +1116,15 @@
                     <div class="service-img-wrapper">
                         <img src="images/web.jpeg" alt="Desarrollo Web Profesional Moderno y Responsivo">
                     </div>
-                    <h3>Desarrollo Web</h3>
-                    <p>Sitios web ultras rápidos, responsivos y optimizados para posicionamiento SEO. Desde landing pages corporativas hasta aplicaciones web avanzadas.</p>
+                    <h3 data-i18n="services.s5Title">Desarrollo Web</h3>
+                    <p data-i18n="services.s5Desc">Sitios web ultras rápidos, responsivos y optimizados para posicionamiento SEO. Desde landing pages corporativas hasta aplicaciones web avanzadas.</p>
                     <div class="tech-tags">
-                        <span class="tech-tag">HTML5 / CSS3</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">SEO Avanzado</span>
-                        <span class="tech-tag">Responsive</span>
+                        <span class="tech-tag" data-i18n="services.s5Tag1">HTML5 / CSS3</span>
+                        <span class="tech-tag" data-i18n="services.s5Tag2">JavaScript</span>
+                        <span class="tech-tag" data-i18n="services.s5Tag3">SEO Avanzado</span>
+                        <span class="tech-tag" data-i18n="services.s5Tag4">Responsive</span>
                     </div>
-                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Cotizar Sitio Web</a>
+                    <a href="#contacto" class="btn btn-secondary" style="width: 100%;" data-i18n="services.s5Btn">Cotizar Sitio Web</a>
                 </article>
             </div>
         </div>
@@ -1019,43 +1133,43 @@
     <!-- Portfolio Section -->
     <section id="portafolio" class="portfolio">
         <div class="container">
-            <h2 class="section-title">Nuestro <span class="gradient-text">Portafolio</span></h2>
-            <p class="section-subtitle">Conoce algunos de nuestros desarrollos destacados y aplicaciones en producción.</p>
+            <h2 class="section-title" data-i18n-html="portfolio.title">Nuestro <span class="gradient-text">Portafolio</span></h2>
+            <p class="section-subtitle" data-i18n="portfolio.subtitle">Conoce algunos de nuestros desarrollos destacados y aplicaciones en producción.</p>
 
             <div class="portfolio-grid">
                 <!-- Portfolio 1 -->
                 <div class="portfolio-card">
-                    <span class="portfolio-badge">Google Play Store</span>
-                    <h3>Aplicaciones Android Publicadas</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+                    <span class="portfolio-badge" data-i18n="portfolio.p1Badge">Google Play Store</span>
+                    <h3 data-i18n="portfolio.p1Title">Aplicaciones Android Publicadas</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.p1Desc">
                         Catálogo de aplicaciones móviles Android en Google Play enfocadas en rendimiento, 
                         experiencia de usuario fluida y código nativo optimizado.
                     </p>
-                    <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                    <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-i18n-html="portfolio.p1Btn">
                         <i class="fab fa-google-play"></i> Ver en Google Play
                     </a>
                 </div>
 
                 <!-- Portfolio 2 -->
                 <div class="portfolio-card">
-                    <span class="portfolio-badge">Sitio Web en Vivo</span>
-                    <h3>Plataforma ManifiestaVida.lat</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+                    <span class="portfolio-badge" data-i18n="portfolio.p2Badge">Sitio Web en Vivo</span>
+                    <h3 data-i18n="portfolio.p2Title">Plataforma ManifiestaVida.lat</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.p2Desc">
                         Desarrollo de plataforma web responsiva, optimizada para SEO y tiempos de carga instantáneos con estándares modernos.
                     </p>
-                    <a href="https://manifestavida.lat" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+                    <a href="https://manifestavida.lat" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;" data-i18n-html="portfolio.p2Btn">
                         <i class="fas fa-external-link-alt"></i> Visitar Proyecto
                     </a>
                 </div>
 
                 <!-- Portfolio 3 -->
                 <div class="portfolio-card">
-                    <span class="portfolio-badge">Enterprise Solutions</span>
-                    <h3>Sistemas & Juegos a Medida</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+                    <span class="portfolio-badge" data-i18n="portfolio.p3Badge">Enterprise Solutions</span>
+                    <h3 data-i18n="portfolio.p3Title">Sistemas & Juegos a Medida</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.p3Desc">
                         Consultoría tecnológica, arquitectura de software y prototipos en Unity 3D adaptados a los requerimientos específicos de cada cliente.
                     </p>
-                    <a href="https://wa.me/584242920043" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
+                    <a href="https://wa.me/584242920043" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;" data-i18n-html="portfolio.p3Btn">
                         <i class="fab fa-whatsapp"></i> Consultar Proyecto
                     </a>
                 </div>
@@ -1066,47 +1180,47 @@
     <!-- Interactive Estimator / Cotizador Section -->
     <section id="cotizador" class="estimator-section">
         <div class="container">
-            <h2 class="section-title">Cotizador <span class="gradient-text">Interactivo</span></h2>
-            <p class="section-subtitle">Selecciona las opciones de tu proyecto para obtener una estimación orientativa al instante.</p>
+            <h2 class="section-title" data-i18n-html="estimator.title">Cotizador <span class="gradient-text">Interactivo</span></h2>
+            <p class="section-subtitle" data-i18n="estimator.subtitle">Selecciona las opciones de tu proyecto para obtener una estimación orientativa al instante.</p>
 
             <div class="estimator-box">
                 <div class="estimator-step">
-                    <label>1. ¿Qué tipo de proyecto deseas realizar?</label>
+                    <label data-i18n="estimator.step1">1. ¿Qué tipo de proyecto deseas realizar?</label>
                     <div class="options-grid">
-                        <div class="option-btn active" onclick="selectType(this, 'Sitio Web', 350)">
+                        <div class="option-btn active" onclick="selectType(this, 'web', 350)" data-i18n-html="estimator.optWeb">
                             <i class="fas fa-code"></i> Sitio Web Moderno
                         </div>
-                        <div class="option-btn" onclick="selectType(this, 'App Android', 500)">
+                        <div class="option-btn" onclick="selectType(this, 'android', 500)" data-i18n-html="estimator.optAndroid">
                             <i class="fab fa-android"></i> App Móvil Android
                         </div>
-                        <div class="option-btn" onclick="selectType(this, 'Videojuego Unity', 750)">
+                        <div class="option-btn" onclick="selectType(this, 'unity', 750)" data-i18n-html="estimator.optUnity">
                             <i class="fas fa-gamepad"></i> Videojuego Unity 3D
                         </div>
-                        <div class="option-btn" onclick="selectType(this, 'Solución IT', 400)">
+                        <div class="option-btn" onclick="selectType(this, 'it', 400)" data-i18n-html="estimator.optIt">
                             <i class="fas fa-server"></i> Solución IT / Cloud
                         </div>
                     </div>
                 </div>
 
                 <div class="estimator-step">
-                    <label>2. ¿Cuál es la complejidad o alcance aproximado?</label>
+                    <label data-i18n="estimator.step2">2. ¿Cuál es la complejidad o alcance aproximado?</label>
                     <div class="options-grid">
-                        <div class="option-btn active" onclick="selectScope(this, 'Básico / Landing', 1)">
+                        <div class="option-btn active" onclick="selectScope(this, 'basic', 1)" data-i18n-html="estimator.scopeBasic">
                             <i class="fas fa-rocket"></i> Básico / Landing Page
                         </div>
-                        <div class="option-btn" onclick="selectScope(this, 'Estándar / Profesional', 1.6)">
+                        <div class="option-btn" onclick="selectScope(this, 'standard', 1.6)" data-i18n-html="estimator.scopeStandard">
                             <i class="fas fa-star"></i> Estándar / Profesional
                         </div>
-                        <div class="option-btn" onclick="selectScope(this, 'Avanzado / Personalizado', 2.4)">
+                        <div class="option-btn" onclick="selectScope(this, 'advanced', 2.4)" data-i18n-html="estimator.scopeAdvanced">
                             <i class="fas fa-crown"></i> Avanzado / Enterprise
                         </div>
                     </div>
                 </div>
 
                 <div class="estimator-result">
-                    <div style="font-size: 0.95rem; color: var(--text-muted);">Estimación inicial aproximada:</div>
+                    <div style="font-size: 0.95rem; color: var(--text-muted);" data-i18n="estimator.resultLabel">Estimación inicial aproximada:</div>
                     <div class="estimator-price" id="estimatedPrice">$350 - $550 USD</div>
-                    <a id="btnSendQuote" href="https://wa.me/584242920043?text=Hola%20EJS%20Studios,%20deseo%20cotizar%20un%20proyecto%20de%20Sitio%20Web%20(Básico)" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                    <a id="btnSendQuote" href="https://wa.me/584242920043?text=Hola%20EJS%20Studios,%20deseo%20cotizar%20un%20proyecto%20de%20Sitio%20Web%20(Básico)" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-i18n-html="estimator.btnQuote">
                         <i class="fab fa-whatsapp"></i> Consultar este presupuesto por WhatsApp
                     </a>
                 </div>
@@ -1117,42 +1231,42 @@
     <!-- FAQ Accordion Section -->
     <section id="faq" class="faq-section">
         <div class="container">
-            <h2 class="section-title">Preguntas <span class="gradient-text">Frecuentes</span></h2>
-            <p class="section-subtitle">Respuestas claras a las dudas más habituales de nuestros clientes.</p>
+            <h2 class="section-title" data-i18n-html="faq.title">Preguntas <span class="gradient-text">Frecuentes</span></h2>
+            <p class="section-subtitle" data-i18n="faq.subtitle">Respuestas claras a las dudas más habituales de nuestros clientes.</p>
 
             <div class="faq-container">
                 <details class="faq-item" open>
-                    <summary>¿Qué servicios ofrece EJS Studios?</summary>
-                    <div class="faq-answer">
+                    <summary data-i18n="faq.q1">¿Qué servicios ofrece EJS Studios?</summary>
+                    <div class="faq-answer" data-i18n="faq.a1">
                         Ofrecemos un espectro completo de desarrollo tecnológico: desarrollo de sitios web modernos, 
                         aplicaciones móviles Android nativas, videojuegos en Unity 3D, cursos especializados de programación y consultoría en infraestructura de tecnología (IT).
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary>¿Cuánto tiempo toma desarrollar una app o un sitio web?</summary>
-                    <div class="faq-answer">
+                    <summary data-i18n="faq.q2">¿Cuánto tiempo toma desarrollar una app o un sitio web?</summary>
+                    <div class="faq-answer" data-i18n="faq.a2">
                         El tiempo varía según la complejidad. Una página web corporativa o app básica toma entre 2 y 3 semanas. Proyectos más amplios con bases de datos o videojuegos avanzados suelen requerir entre 4 y 10 semanas.
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary>¿Ofrecen soporte post-lanzamiento?</summary>
-                    <div class="faq-answer">
+                    <summary data-i18n="faq.q3">¿Ofrecen soporte post-lanzamiento?</summary>
+                    <div class="faq-answer" data-i18n="faq.a3">
                         ¡Por supuesto! Incluimos período de garantía post-entrega y planes opcionales de mantenimiento, actualización de código y monitoreo de servidores para asegurar el éxito continuo de tu proyecto.
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary>¿Trabajan con clientes fuera de México?</summary>
-                    <div class="faq-answer">
+                    <summary data-i18n="faq.q4">¿Trabajan con clientes internacionales?</summary>
+                    <div class="faq-answer" data-i18n="faq.a4">
                         Sí, trabajamos remotamente con clientes de todo el mundo (Latinoamérica, España, Estados Unidos). Brindamos atención fluida por WhatsApp, correo y videollamadas.
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary>¿Cómo inicio la cotización de mi proyecto o curso?</summary>
-                    <div class="faq-answer">
+                    <summary data-i18n="faq.q5">¿Cómo inicio la cotización de mi proyecto o curso?</summary>
+                    <div class="faq-answer" data-i18n="faq.a5">
                         Puedes enviarnos un mensaje directo a través de nuestro botón de WhatsApp o completar el formulario de contacto al final de la página. Te responderemos en menos de 24 horas con una propuesta personalizada.
                     </div>
                 </details>
@@ -1164,8 +1278,8 @@
     <section id="nosotros" class="about">
         <div class="container">
             <div class="about-box">
-                <h2 class="section-title" style="margin-bottom: 1.5rem;">Sobre <span class="gradient-text">EJS Studios</span></h2>
-                <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;">
+                <h2 class="section-title" style="margin-bottom: 1.5rem;" data-i18n-html="about.title">Sobre <span class="gradient-text">EJS Studios</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;" data-i18n="about.desc">
                     Somos un estudio tecnológico respaldado por profesionales con más de 20 años de experiencia combinada 
                     en desarrollo de software, arquitectura web y programación de videojuegos. 
                     Nuestra misión es transformar ideas complejas en productos digitales elegantes, seguros y escalables.
@@ -1177,27 +1291,27 @@
     <!-- Contact Section -->
     <section id="contacto" class="contact">
         <div class="container">
-            <h2 class="section-title">Contáctanos</h2>
-            <p class="section-subtitle">¡Lleva tu idea al siguiente nivel tecnológico con EJS Studios!</p>
+            <h2 class="section-title" data-i18n="contact.title">Contáctanos</h2>
+            <p class="section-subtitle" data-i18n="contact.subtitle">¡Lleva tu idea al siguiente nivel tecnológico con EJS Studios!</p>
 
             <form class="contact-form" id="contactForm" action="https://formspree.io/f/xovlkpol" method="POST">
                 <div class="form-group">
-                    <label for="nombre">Nombre *</label>
-                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+                    <label for="nombre" data-i18n="contact.labelName">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" data-i18n-placeholder="contact.placeholderName">
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Correo Electrónico *</label>
-                    <input type="email" id="email" name="email" required placeholder="tuemail@ejemplo.com">
+                    <label for="email" data-i18n="contact.labelEmail">Correo Electrónico *</label>
+                    <input type="email" id="email" name="email" required placeholder="tuemail@ejemplo.com" data-i18n-placeholder="contact.placeholderEmail">
                 </div>
 
                 <div class="form-group">
-                    <label for="mensaje">Mensaje *</label>
-                    <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Cuéntanos los detalles de tu proyecto o consulta..."></textarea>
+                    <label for="mensaje" data-i18n="contact.labelMsg">Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Cuéntanos los detalles de tu proyecto o consulta..." data-i18n-placeholder="contact.placeholderMsg"></textarea>
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    <span>Enviar Mensaje</span> <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="contact.btnSubmit">Enviar Mensaje</span> <i class="fas fa-paper-plane"></i>
                 </button>
             </form>
         </div>
@@ -1209,7 +1323,7 @@
             <div class="footer-content">
                 <div>
                     <div class="brand-name" style="margin-bottom: 0.5rem;">EJS <span>Studios</span></div>
-                    <p style="font-size: 0.9rem;">Innovación en Software, Apps & Videojuegos</p>
+                    <p style="font-size: 0.9rem;" data-i18n="footer.tagline">Innovación en Software, Apps & Videojuegos</p>
                 </div>
                 <div class="footer-links">
                     <a href="mailto:info@ejsstudios.com" title="Correo"><i class="fas fa-envelope"></i></a>
@@ -1219,10 +1333,14 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <span id="currentYear"></span> EJS Studios. Todos los derechos reservados. | Contacto Directo WhatsApp: +58 424 292 0043</p>
+                <p>&copy; <span id="currentYear"></span> EJS Studios. <span data-i18n="footer.rights">Todos los derechos reservados. | Contacto Directo WhatsApp: +58 424 292 0043</span></p>
             </div>
         </div>
     </footer>
+
+    <!-- Multi-Language Engine -->
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
 
     <!-- Interactive Scripts -->
     <script>
@@ -1243,24 +1361,24 @@
             });
         });
 
-        // Interactive Project Estimator Logic
-        let currentType = 'Sitio Web';
+        // Interactive Project Estimator Logic (i18n-aware)
+        let currentTypeKey = 'web';
         let currentBase = 350;
-        let currentScope = 'Básico / Landing';
+        let currentScopeKey = 'basic';
         let currentMult = 1;
 
-        function selectType(element, typeName, basePrice) {
+        function selectType(element, typeKey, basePrice) {
             document.querySelectorAll('.estimator-step:nth-child(1) .option-btn').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
-            currentType = typeName;
+            currentTypeKey = typeKey;
             currentBase = basePrice;
             calculateEstimation();
         }
 
-        function selectScope(element, scopeName, multValue) {
+        function selectScope(element, scopeKey, multValue) {
             document.querySelectorAll('.estimator-step:nth-child(2) .option-btn').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
-            currentScope = scopeName;
+            currentScopeKey = scopeKey;
             currentMult = multValue;
             calculateEstimation();
         }
@@ -1270,9 +1388,23 @@
             const maxPrice = Math.round(minPrice * 1.5);
             document.getElementById('estimatedPrice').textContent = `$${minPrice} - $${maxPrice} USD`;
 
-            const textMsg = encodeURIComponent(`Hola EJS Studios, me interesa cotizar un proyecto de ${currentType} (${currentScope}) con un presupuesto aproximado de $${minPrice}-$${maxPrice} USD.`);
-            document.getElementById('btnSendQuote').href = `https://wa.me/584242920043?text=${textMsg}`;
+            const lang = window.__CURRENT_LANG__ || 'es';
+            const dict = (window.TRANSLATIONS && window.TRANSLATIONS[lang] && window.TRANSLATIONS[lang].estimator) || null;
+            const typeLabel = dict ? dict.types[currentTypeKey] : currentTypeKey;
+            const scopeLabel = dict ? dict.scopes[currentScopeKey] : currentScopeKey;
+            const template = dict
+                ? dict.waTemplate
+                : 'Hola EJS Studios, me interesa cotizar un proyecto de {type} ({scope}) con un presupuesto aproximado de ${min}-${max} USD.';
+            const rawMsg = template
+                .replace('{type}', typeLabel)
+                .replace('{scope}', scopeLabel)
+                .replace('{min}', minPrice)
+                .replace('{max}', maxPrice);
+
+            document.getElementById('btnSendQuote').href = `https://wa.me/584242920043?text=${encodeURIComponent(rawMsg)}`;
         }
+
+        document.addEventListener('languageChanged', calculateEstimation);
     </script>
 </body>
 

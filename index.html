@@ -2,61 +2,103 @@
 <html lang="es" prefix="og: https://ogp.me/ns#">
 
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-WMCL6VWC');</script>
+    <!-- Owner / Admin Mode Detection (Excludes owner visits from GTM, Meta Pixel, GA4 & Visit Counter) -->
+    <script>
+        (function () {
+            var OWNER_KEY = 'ejs_owner_mode';
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var adminParam = params.get('admin');
+                if (adminParam === 'excluir' || adminParam === '1' || adminParam === 'true') {
+                    localStorage.setItem(OWNER_KEY, '1');
+                    params.delete('admin');
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash);
+                    }
+                } else if (adminParam === '0' || adminParam === 'false') {
+                    localStorage.removeItem(OWNER_KEY);
+                    params.delete('admin');
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash);
+                    }
+                }
+                window.__EJS_IS_OWNER__ = localStorage.getItem(OWNER_KEY) === '1';
+            } catch (e) {
+                window.__EJS_IS_OWNER__ = false;
+            }
+            if (window.__EJS_IS_OWNER__) {
+                window['ga-disable-G-YZDT7QXWXX'] = true;
+                window.gtag = function () {};
+                window.fbq = function () {};
+            }
+        })();
+    </script>
+
+    <!-- Google Tag Manager (Skipped in Owner Mode) -->
+    <script>
+        if (!window.__EJS_IS_OWNER__) {
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start': new Date().getTime(), event: 'gtm.js'
+                }); var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-WMCL6VWC');
+        }
+    </script>
     <!-- End Google Tag Manager -->
 
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code (Skipped in Owner Mode) -->
     <script>
-        !function (f, b, e, v, n, t, s) {
-            if (f.fbq) return; n = f.fbq = function () {
-                n.callMethod ?
-                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-            };
-            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-            n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '759573616870585');
-        fbq('track', 'PageView');
+        if (!window.__EJS_IS_OWNER__) {
+            !function (f, b, e, v, n, t, s) {
+                if (f.fbq) return; n = f.fbq = function () {
+                    n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+                n.queue = []; t = b.createElement(e); t.async = !0;
+                t.src = v; s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '759573616870585');
+            fbq('track', 'PageView');
+        }
     </script>
     <noscript><img height="1" width="1" style="display:none"
             src="https://www.facebook.com/tr?id=759573616870585&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZDT7QXWXX"></script>
+    <!-- Google Analytics 4 (Skipped in Owner Mode) -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+        if (!window.__EJS_IS_OWNER__) {
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YZDT7QXWXX';
+            document.head.appendChild(gaScript);
 
-        gtag('config', 'G-YZDT7QXWXX', {
-            page_title: 'EJS Studios - Desarrollo Tecnológico & Videojuegos',
-            page_location: window.location.href,
-            send_page_view: true,
-            custom_map: { 'custom_parameter_1': 'github_pages_site' },
-            enhanced_conversions: true,
-            automatic_event_tracking: true,
-            cookie_domain: 'ejsstudios.com',
-            cookie_expires: 63072000
-        });
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
 
-        gtag('event', 'page_view', {
-            page_title: 'EJS Studios Home',
-            page_location: window.location.href,
-            content_group1: 'Landing Page',
-            content_group2: 'Technology Services'
-        });
+            gtag('config', 'G-YZDT7QXWXX', {
+                page_title: 'EJS Studios - Desarrollo Tecnológico & Videojuegos',
+                page_location: window.location.href,
+                send_page_view: true,
+                custom_map: { 'custom_parameter_1': 'github_pages_site' },
+                enhanced_conversions: true,
+                automatic_event_tracking: true,
+                cookie_domain: 'ejsstudios.com',
+                cookie_expires: 63072000
+            });
+
+            gtag('event', 'page_view', {
+                page_title: 'EJS Studios Home',
+                page_location: window.location.href,
+                content_group1: 'Landing Page',
+                content_group2: 'Technology Services'
+            });
+        }
     </script>
 
     <meta charset="UTF-8">
@@ -1341,6 +1383,7 @@
     <!-- Multi-Language Engine -->
     <script src="translations.js"></script>
     <script src="i18n.js"></script>
+    <script src="owner-analytics.js" data-namespace="ejsstudios-main-site" data-site-label="EJS Studios"></script>
 
     <!-- Interactive Scripts -->
     <script>

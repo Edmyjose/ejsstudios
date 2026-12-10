@@ -68,37 +68,10 @@
             src="https://www.facebook.com/tr?id=759573616870585&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
 
-    <!-- Google Analytics 4 (Skipped in Owner Mode) -->
+    <!-- Google Analytics 4 is managed centrally via GTM-WMCL6VWC (prevents double-counting) -->
     <script>
-        if (!window.__EJS_IS_OWNER__) {
-            var gaScript = document.createElement('script');
-            gaScript.async = true;
-            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YZDT7QXWXX';
-            document.head.appendChild(gaScript);
-
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            window.gtag = gtag;
-            gtag('js', new Date());
-
-            gtag('config', 'G-YZDT7QXWXX', {
-                page_title: 'EJS Studios - Desarrollo Tecnológico & Videojuegos',
-                page_location: window.location.href,
-                send_page_view: true,
-                custom_map: { 'custom_parameter_1': 'github_pages_site' },
-                enhanced_conversions: true,
-                automatic_event_tracking: true,
-                cookie_domain: 'ejsstudios.com',
-                cookie_expires: 63072000
-            });
-
-            gtag('event', 'page_view', {
-                page_title: 'EJS Studios Home',
-                page_location: window.location.href,
-                content_group1: 'Landing Page',
-                content_group2: 'Technology Services'
-            });
-        }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { dataLayer.push(arguments); };
     </script>
 
     <meta charset="UTF-8">

@@ -687,11 +687,43 @@
             padding: 2rem;
             backdrop-filter: blur(12px);
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-card p {
+            flex-grow: 1;
         }
 
         .portfolio-card:hover {
             border-color: var(--primary-glow);
             transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.14);
+        }
+
+        .footer-ecosystem {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem 1.5rem;
+            padding: 1.25rem 0;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9rem;
+        }
+
+        .footer-ecosystem a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.25s ease;
+        }
+
+        .footer-ecosystem a:hover {
+            color: var(--accent-cyan);
         }
 
         .portfolio-badge {
@@ -1145,14 +1177,62 @@
         </div>
     </section>
 
-    <!-- Portfolio Section -->
+    <!-- Portfolio / Ecosystem Section -->
     <section id="portafolio" class="portfolio">
         <div class="container">
-            <h2 class="section-title" data-i18n-html="portfolio.title">Nuestro <span class="gradient-text">Portafolio</span></h2>
-            <p class="section-subtitle" data-i18n="portfolio.subtitle">Conoce algunos de nuestros desarrollos destacados y aplicaciones en producción.</p>
+            <h2 class="section-title" data-i18n-html="portfolio.title">Nuestros <span class="gradient-text">Proyectos y Páginas</span></h2>
+            <p class="section-subtitle" data-i18n="portfolio.subtitle">Accede directamente a cada una de nuestras aplicaciones, plataformas web y propuestas tecnológicas en vivo.</p>
 
             <div class="portfolio-grid">
-                <!-- Portfolio 1 -->
+                <!-- 1. HubSocial AI -->
+                <div class="portfolio-card">
+                    <span class="portfolio-badge" data-i18n="portfolio.hubBadge">App Android + IA</span>
+                    <h3 data-i18n="portfolio.hubTitle">HubSocial AI</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.hubDesc">
+                        Suite inteligente para gestionar múltiples marcas, mantener su contexto con Brand Memory AI y crear, revisar y programar contenido social desde un solo lugar.
+                    </p>
+                    <a href="https://hubsocial.ejsstudios.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-i18n-html="portfolio.hubBtn">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Abrir HubSocial AI
+                    </a>
+                </div>
+
+                <!-- 2. AstroChart -->
+                <div class="portfolio-card">
+                    <span class="portfolio-badge" data-i18n="portfolio.astroBadge">App Android + IA</span>
+                    <h3 data-i18n="portfolio.astroTitle">AstroChart</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.astroDesc">
+                        Aplicación astronómica y astrológica que combina la precisión científica de Swiss Ephemeris con Google Gemini AI para cartas natales personalizadas.
+                    </p>
+                    <a href="https://astrochart.ejsstudios.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-i18n-html="portfolio.astroBtn">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Abrir AstroChart
+                    </a>
+                </div>
+
+                <!-- 3. Manifiesta (Ciclo P-E-A-R) -->
+                <div class="portfolio-card">
+                    <span class="portfolio-badge" data-i18n="portfolio.manifiestaBadge">Libro + App Android</span>
+                    <h3 data-i18n="portfolio.manifiestaTitle">Manifiesta · Ciclo P-E-A-R</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.manifiestaDesc">
+                        Plataforma oficial del libro Fundamentos Prácticos de la Ley de Atracción, diagnóstico interactivo del Ciclo P-E-A-R y app compañera de afirmaciones diarias.
+                    </p>
+                    <a href="https://manifiesta.ejsstudios.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-i18n-html="portfolio.manifiestaBtn">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Abrir Manifiesta
+                    </a>
+                </div>
+
+                <!-- 4. Propuesta de Salud Pública (SACA) -->
+                <div class="portfolio-card">
+                    <span class="portfolio-badge" data-i18n="portfolio.saludBadge">Plan País · Estrategia</span>
+                    <h3 data-i18n="portfolio.saludTitle">Salud Pública (SACA)</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.saludDesc">
+                        Propuesta conceptual de Asistencia Clínica Aumentada con IA local On-Premise, control dual de insumos por QR y resiliencia energética hospitalaria.
+                    </p>
+                    <a href="https://salud-publica.ejsstudios.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;" data-i18n-html="portfolio.saludBtn">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Abrir Salud Pública
+                    </a>
+                </div>
+
+                <!-- 5. Google Play Store -->
                 <div class="portfolio-card">
                     <span class="portfolio-badge" data-i18n="portfolio.p1Badge">Google Play Store</span>
                     <h3 data-i18n="portfolio.p1Title">Aplicaciones Android Publicadas</h3>
@@ -1160,24 +1240,12 @@
                         Catálogo de aplicaciones móviles Android en Google Play enfocadas en rendimiento, 
                         experiencia de usuario fluida y código nativo optimizado.
                     </p>
-                    <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-i18n-html="portfolio.p1Btn">
+                    <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;" data-i18n-html="portfolio.p1Btn">
                         <i class="fab fa-google-play"></i> Ver en Google Play
                     </a>
                 </div>
 
-                <!-- Portfolio 2 -->
-                <div class="portfolio-card">
-                    <span class="portfolio-badge" data-i18n="portfolio.p2Badge">Sitio Web en Vivo</span>
-                    <h3 data-i18n="portfolio.p2Title">Plataforma ManifiestaVida.lat</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="portfolio.p2Desc">
-                        Desarrollo de plataforma web responsiva, optimizada para SEO y tiempos de carga instantáneos con estándares modernos.
-                    </p>
-                    <a href="https://manifestavida.lat" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;" data-i18n-html="portfolio.p2Btn">
-                        <i class="fas fa-external-link-alt"></i> Visitar Proyecto
-                    </a>
-                </div>
-
-                <!-- Portfolio 3 -->
+                <!-- 6. Sistemas & Juegos a Medida -->
                 <div class="portfolio-card">
                     <span class="portfolio-badge" data-i18n="portfolio.p3Badge">Enterprise Solutions</span>
                     <h3 data-i18n="portfolio.p3Title">Sistemas & Juegos a Medida</h3>
@@ -1346,6 +1414,13 @@
                     <a href="https://www.facebook.com/ejsstudios" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a>
                     <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer" title="Google Play Store"><i class="fab fa-google-play"></i></a>
                 </div>
+            </div>
+            <div class="footer-ecosystem" aria-label="Páginas del ecosistema EJS Studios">
+                <a href="https://hubsocial.ejsstudios.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-share-nodes"></i> HubSocial AI</a>
+                <a href="https://astrochart.ejsstudios.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-star"></i> AstroChart</a>
+                <a href="https://manifiesta.ejsstudios.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-sparkles"></i> Manifiesta</a>
+                <a href="https://salud-publica.ejsstudios.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-heart-pulse"></i> <span data-i18n="footer.linkSalud">Salud Pública (SACA)</span></a>
+                <a href="https://play.google.com/store/apps/developer?id=EJS+Studios" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play"></i> Google Play</a>
             </div>
             <div class="footer-bottom">
                 <p>&copy; <span id="currentYear"></span> EJS Studios. <span data-i18n="footer.rights">Todos los derechos reservados. | Contacto Directo WhatsApp: +58 424 292 0043</span></p>
